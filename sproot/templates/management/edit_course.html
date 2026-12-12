@@ -1,0 +1,335 @@
+
+{% extends 'management/base.html' %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- PAGE HEADER -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+
+        <div>
+            <div class="flex items-center gap-2 text-sm text-gray-400 mb-2">
+                <a href="{% url 'management:dashboard' %}" class="hover:text-emerald-600 transition">
+                    Dashboard
+                </a>
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                <span class="text-emerald-600 font-medium">Edit Course</span>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-bold text-gray-900">
+                Edit Course
+            </h1>
+
+            <p class="text-sm text-gray-500 mt-2">
+                Update the information and settings for {{ course.title }}.
+            </p>
+        </div>
+
+        <a href="{% url 'management:dashboard' %}"
+           class="inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-gray-200 rounded-xl text-sm font-semibold text-gray-600 hover:bg-gray-50 transition">
+
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            Back to Dashboard
+        </a>
+
+    </div>
+
+
+    <!-- FORM CARD -->
+    <div class="bg-white border border-gray-100 rounded-2xl shadow-sm overflow-hidden">
+
+        <div class="px-6 py-5 border-b border-gray-100">
+            <div class="flex items-center gap-3">
+
+                <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i data-lucide="book-open" class="w-5 h-5"></i>
+                </div>
+
+                <div>
+                    <h2 class="font-bold text-gray-900">
+                        Course Information
+                    </h2>
+                    <p class="text-xs text-gray-500 mt-1">
+                        Make changes to your course details below.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+
+        <form method="POST" enctype="multipart/form-data" class="p-6 space-y-7">
+
+            {% csrf_token %}
+
+
+            <!-- GENERAL INFORMATION -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-gray-900">
+                        General Information
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1">
+                        Basic information about your course.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <!-- TITLE -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Course Title
+                        </label>
+
+                        {{ form.title }}
+
+                        {% for error in form.title.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Description
+                        </label>
+
+                        {{ form.description }}
+
+                        {% for error in form.description.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- CATEGORY -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Category
+                        </label>
+
+                        {{ form.category }}
+
+                        {% for error in form.category.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- LEVEL -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Course Level
+                        </label>
+
+                        {{ form.level }}
+
+                        {% for error in form.level.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+                </div>
+            </section>
+
+
+            <div class="border-t border-gray-100"></div>
+
+
+            <!-- COURSE SETTINGS -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-gray-900">
+                        Course Settings
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1">
+                        Configure pricing, duration and availability.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                    <!-- PRICING TYPE -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Pricing Type
+                        </label>
+
+                        {{ form.pricing_type }}
+
+                        {% for error in form.pricing_type.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- PRICE -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Course Price
+                        </label>
+
+                        {{ form.price }}
+
+                        {% for error in form.price.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- DURATION -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Duration
+                        </label>
+
+                        {{ form.duration }}
+
+                        {% for error in form.duration.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- DURATION UNIT -->
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Duration Unit
+                        </label>
+
+                        {{ form.duration_unit }}
+
+                        {% for error in form.duration_unit.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+
+
+                    <!-- STATUS -->
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            Publication Status
+                        </label>
+
+                        {{ form.status }}
+
+                        {% for error in form.status.errors %}
+                            <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                        {% endfor %}
+
+                        <p class="text-xs text-gray-400 mt-2">
+                            Published courses can appear on the student dashboard.
+                        </p>
+                    </div>
+
+                </div>
+            </section>
+
+
+            <div class="border-t border-gray-100"></div>
+
+
+            <!-- INSTRUCTOR -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-gray-900">
+                        Instructor Information
+                    </h3>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">
+                        Instructor Name
+                    </label>
+
+                    {{ form.instructor }}
+
+                    {% for error in form.instructor.errors %}
+                        <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            </section>
+
+
+            <div class="border-t border-gray-100"></div>
+
+
+            <!-- THUMBNAIL -->
+            <section>
+                <div class="mb-5">
+                    <h3 class="text-sm font-bold text-gray-900">
+                        Course Thumbnail
+                    </h3>
+                    <p class="text-xs text-gray-400 mt-1">
+                        Replace the image displayed on your course card.
+                    </p>
+                </div>
+
+                {% if course.thumbnail %}
+                    <div class="mb-4">
+                        <p class="text-xs font-semibold text-gray-500 mb-2">
+                            CURRENT THUMBNAIL
+                        </p>
+
+                        <img
+                            src="{{ course.thumbnail.url }}"
+                            alt="{{ course.title }}"
+                            class="w-full max-w-xs h-44 object-cover rounded-xl border border-gray-200"
+                        >
+                    </div>
+                {% endif %}
+
+                <label class="block text-sm font-semibold text-gray-700 mb-2">
+                    Upload New Thumbnail
+                </label>
+
+                {{ form.thumbnail }}
+
+                {% for error in form.thumbnail.errors %}
+                    <p class="text-xs text-red-500 mt-1">{{ error }}</p>
+                {% endfor %}
+            </section>
+
+
+            <!-- FORM ERRORS -->
+            {% if form.non_field_errors %}
+                <div class="bg-red-50 border border-red-200 rounded-xl p-4">
+                    {% for error in form.non_field_errors %}
+                        <p class="text-sm text-red-600">{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="border-t border-gray-100 pt-6 flex flex-col-reverse sm:flex-row sm:justify-end gap-3">
+
+                <a href="{% url 'management:dashboard' %}"
+                   class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl border border-gray-200 text-sm font-semibold text-gray-600 hover:bg-gray-50 transition">
+
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="inline-flex items-center justify-center gap-2 px-7 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm hover:shadow-md transition">
+
+                    <i data-lucide="save" class="w-4 h-4"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+
+{% endblock %}

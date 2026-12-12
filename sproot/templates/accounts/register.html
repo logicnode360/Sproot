@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account | Sproot</title>
+
+    <link rel="stylesheet" href="{% static 'dist/style.css' %}" />
+  </head>
+
+  <body class="auth-body">
+    <div class="auth-container">
+      <!-- LEFT PANEL -->
+      <section class="auth-visual register-visual">
+        <a href="/" class="auth-logo">
+          <img src="{% static 'images/logo.png' %}" alt="Sproot" />
+          <span>Sproot</span>
+        </a>
+
+        <div class="auth-visual-content">
+          <h1>Join Sproot <span>Today!</span></h1>
+
+          <p>Learn new skills, build your future and grow with us.</p>
+
+          <img src="{% static 'images/register-illustration.png' %}" alt="Laptop and learning illustration" class="auth-illustration" />
+        </div>
+
+        <div class="visual-decoration decoration-one"></div>
+        <div class="visual-decoration decoration-two"></div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="auth-form-panel">
+        <div class="auth-form-wrapper">
+          <div class="auth-heading">
+            <h2>Create Your Account</h2>
+            <p>Fill in your details below to get started</p>
+          </div>
+
+          <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="form-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="auth-field">
+              <label for="{{ form.username.id_for_label }}">Username</label>
+
+              <div class="auth-input">
+                <i data-lucide="user"></i>
+                {{ form.username }}
+              </div>
+
+              {% for error in form.username.errors %}
+                <small class="field-error">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div class="auth-field">
+              <label for="{{ form.password1.id_for_label }}">Password</label>
+
+              <div class="auth-input">
+                <i data-lucide="lock"></i>
+                {{ form.password1 }}
+              </div>
+
+              {% for error in form.password1.errors %}
+                <small class="field-error">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="auth-field">
+              <label for="{{ form.password2.id_for_label }}">Confirm Password</label>
+
+              <div class="auth-input">
+                <i data-lucide="lock"></i>
+                {{ form.password2 }}
+              </div>
+
+              {% for error in form.password2.errors %}
+                <small class="field-error">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <button type="submit" class="auth-submit">
+              Create Account
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <p class="auth-switch">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons()
+    </script>
+  </body>
+</html>

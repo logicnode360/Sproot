@@ -1,0 +1,619 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Sproot</title>
+
+    <link rel="stylesheet" href="{% static 'dist/style.css' %}">
+
+    <style>
+        /* Dynamic course cards */
+        .dashboard-course-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+
+        .dashboard-course-card-link .dashboard-course-card {
+            height: 100%;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+        .dashboard-course-card-link:hover .dashboard-course-card {
+            transform: translateY(-5px);
+        }
+
+        .dashboard-course-card-link:focus-visible {
+            outline: 3px solid #10b981;
+            outline-offset: 4px;
+            border-radius: 14px;
+        }
+
+        .course-image-placeholder {
+            width: 100%;
+            height: 100%;
+            min-height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .course-image-placeholder i {
+            width: 45px;
+            height: 45px;
+        }
+
+        .no-courses {
+            grid-column: 1 / -1;
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 55px 20px;
+            text-align: center;
+        }
+
+        .no-courses-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecfdf5;
+            color: #059669;
+            border-radius: 18px;
+        }
+
+        .no-courses h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        .no-courses p {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .course-continue {
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="dashboard-sidebar">
+
+        <!-- Logo -->
+        <a href="/" class="dashboard-logo">
+            <img src="{% static 'images/logo.png' %}" alt="Sproot">
+            <span>Sproot</span>
+        </a>
+
+        <!-- Navigation -->
+        <div class="sidebar-menu">
+
+            <p class="sidebar-label">MENU</p>
+
+            <a href="{% url 'main' %}" class="sidebar-link active">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="#courses" class="sidebar-link">
+                <i data-lucide="book-open"></i>
+                <span>My Courses</span>
+            </a>
+
+            <a href="#progress" class="sidebar-link">
+                <i data-lucide="chart-no-axes-column-increasing"></i>
+                <span>My Progress</span>
+            </a>
+
+            <p class="sidebar-label sidebar-label-spaced">ACCOUNT</p>
+
+            <a href="#profile" class="sidebar-link">
+                <i data-lucide="user-round"></i>
+                <span>My Profile</span>
+            </a>
+
+            <a href="#settings" class="sidebar-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </div>
+
+        <!-- Sidebar Bottom -->
+        <div class="sidebar-bottom">
+
+            <div class="sidebar-help">
+
+                <div class="help-icon">
+                    <i data-lucide="headset"></i>
+                </div>
+
+                <h3>Need help?</h3>
+
+                <p>We're here to help you keep learning.</p>
+
+                <a href="/#contact">Contact Support</a>
+
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="sidebar-link logout-link">
+                    <i data-lucide="log-out"></i>
+                    <span>Logout</span>
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+
+        <!-- TOP NAVBAR -->
+        <header class="dashboard-topbar">
+
+            <div>
+                <p class="topbar-greeting">Student Portal</p>
+                <h2>My Dashboard</h2>
+            </div>
+
+            <div class="topbar-right">
+
+                <!-- Search -->
+                <div class="dashboard-search">
+                    <i data-lucide="search"></i>
+                    <input type="text" placeholder="Search courses...">
+                </div>
+
+                <!-- Notifications -->
+                <button class="notification-btn" aria-label="Notifications">
+                    <i data-lucide="bell"></i>
+                    <span></span>
+                </button>
+
+                <!-- Profile -->
+                <a href="#profile" class="topbar-profile">
+
+                    <div class="profile-avatar">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <h3>{{ request.user.username|default:"Student" }}</h3>
+                        <p>Student</p>
+                    </div>
+
+                    <i data-lucide="chevron-down" class="profile-chevron"></i>
+
+                </a>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+        <div class="dashboard-content">
+
+            <!-- WELCOME BANNER -->
+            <section class="welcome-banner">
+
+                <div class="welcome-content">
+
+                    <span class="welcome-tag">
+                        <i data-lucide="sparkles"></i>
+                        YOUR LEARNING JOURNEY
+                    </span>
+
+                    <h1>
+                        Welcome back,
+                        <span>{{ request.user.username|default:"Student" }}!</span>
+                    </h1>
+
+                    <p>
+                        Keep learning, keep growing. Every step brings you closer
+                        to your goals.
+                    </p>
+
+                    <a href="#courses" class="welcome-btn">
+                        Continue Learning
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+
+                </div>
+
+                <img
+                    src="{% static 'images/dashboard-student.png' %}"
+                    alt="Student celebrating their learning journey"
+                    class="welcome-illustration"
+                >
+
+            </section>
+
+
+            <!-- STATISTICS -->
+            <section class="dashboard-stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green-icon">
+                        <i data-lucide="book-open"></i>
+                    </div>
+
+                    <div>
+                        <p>Available Courses</p>
+                        <h2>{{ courses|length }}</h2>
+                        <span>Published courses to explore</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue-icon">
+                        <i data-lucide="graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <p>Completed Courses</p>
+                        <h2>0</h2>
+                        <span>Keep up the good work</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange-icon">
+                        <i data-lucide="clock-3"></i>
+                    </div>
+
+                    <div>
+                        <p>Learning Hours</p>
+                        <h2>0</h2>
+                        <span>Your learning time</span>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon purple-icon">
+                        <i data-lucide="trophy"></i>
+                    </div>
+
+                    <div>
+                        <p>Achievements</p>
+                        <h2>0</h2>
+                        <span>Milestones reached</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- COURSES AND PROGRESS -->
+            <div class="dashboard-grid">
+
+                <!-- MY COURSES -->
+                <section class="courses-section" id="courses">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <p class="section-eyebrow">KEEP IMPROVING</p>
+                            <h2>Explore Courses</h2>
+                        </div>
+
+                        <a href="/#courses" class="view-all">
+                            Explore All
+                            <i data-lucide="arrow-up-right"></i>
+                        </a>
+
+                    </div>
+
+
+                    <!-- DYNAMIC COURSE CARDS -->
+                    <div class="dashboard-course-grid">
+
+                        {% for course in courses %}
+
+                            <a
+                                href="{% url 'course_detail' course.id %}"
+                                class="dashboard-course-card-link"
+                            >
+
+                                <article class="dashboard-course-card">
+
+                                    <!-- Course Image -->
+                                    <div class="course-image">
+
+                                        {% if course.thumbnail %}
+
+                                            <img
+                                                src="{{ course.thumbnail.url }}"
+                                                alt="{{ course.title }}"
+                                            >
+
+                                        {% else %}
+
+                                            <div class="course-image-placeholder">
+                                                <i data-lucide="book-open"></i>
+                                            </div>
+
+                                        {% endif %}
+
+                                        <span class="course-category">
+                                            {{ course.category }}
+                                        </span>
+
+                                    </div>
+
+
+                                    <!-- Course Information -->
+                                    <div class="course-card-content">
+
+                                        <div class="course-card-top">
+
+                                            <span>{{ course.level }}</span>
+
+                                            <i data-lucide="more-horizontal"></i>
+
+                                        </div>
+
+
+                                        <h3>{{ course.title }}</h3>
+
+
+                                        <p>
+                                            {{ course.description|truncatewords:15 }}
+                                        </p>
+
+
+                                        <!-- Duration -->
+                                        <div class="course-progress-info">
+
+                                            <span>Course Duration</span>
+
+                                            <strong>
+                                                {{ course.duration }}
+                                                {{ course.duration_unit }}
+                                            </strong>
+
+                                        </div>
+
+
+                                        <!-- Continue Button -->
+                                        <span class="course-continue">
+
+                                            View Course
+
+                                            <i data-lucide="arrow-right"></i>
+
+                                        </span>
+
+                                    </div>
+
+                                </article>
+
+                            </a>
+
+                        {% empty %}
+
+                            <!-- EMPTY STATE -->
+                            <div class="no-courses">
+
+                                <div class="no-courses-icon">
+                                    <i data-lucide="book-open"></i>
+                                </div>
+
+                                <h3>No courses available yet</h3>
+
+                                <p>
+                                    Published courses will appear here when
+                                    they're available.
+                                </p>
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                </section>
+
+
+                <!-- RIGHT COLUMN -->
+                <aside class="dashboard-right-column">
+
+                    <!-- PROGRESS CARD -->
+                    <section class="overall-progress" id="progress">
+
+                        <div class="section-heading small-heading">
+
+                            <div>
+                                <p class="section-eyebrow">YOUR ACTIVITY</p>
+                                <h2>My Progress</h2>
+                            </div>
+
+                            <i data-lucide="chart-no-axes-combined"></i>
+
+                        </div>
+
+
+                        <div class="progress-circle-wrapper">
+
+                            <div class="progress-circle">
+
+                                <div class="progress-circle-inner">
+                                    <strong>0%</strong>
+                                    <span>Completed</span>
+                                </div>
+
+                            </div>
+
+                            <div class="progress-summary">
+                                <h3>Ready to start?</h3>
+                                <p>
+                                    Open a course and begin your learning journey.
+                                </p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="progress-details">
+
+                            <div>
+                                <span>Courses completed</span>
+                                <strong>0</strong>
+                            </div>
+
+                            <div class="mini-progress">
+                                <span style="width: 0%"></span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- RECENT ACTIVITY -->
+                    <section class="recent-activity">
+
+                        <div class="section-heading small-heading">
+
+                            <div>
+                                <p class="section-eyebrow">YOUR LEARNING HISTORY</p>
+                                <h2>Recent Activity</h2>
+                            </div>
+
+                            <i data-lucide="activity"></i>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon">
+                                <i data-lucide="play-circle"></i>
+                            </div>
+
+                            <div>
+                                <h3>Welcome to Sproot!</h3>
+                                <p>Your learning journey starts here.</p>
+                                <span>Recently</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon blue-activity">
+                                <i data-lucide="book-open"></i>
+                            </div>
+
+                            <div>
+                                <h3>Explore your courses</h3>
+                                <p>Find a skill you want to learn.</p>
+                                <span>Recently</span>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-item">
+
+                            <div class="activity-icon orange-activity">
+                                <i data-lucide="award"></i>
+                            </div>
+
+                            <div>
+                                <h3>Your first milestone</h3>
+                                <p>Start learning to unlock achievements.</p>
+                                <span>Coming soon</span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </aside>
+
+            </div>
+
+
+            <!-- BOTTOM CTA -->
+            <section class="dashboard-bottom-cta">
+
+                <div>
+                    <span>READY FOR MORE?</span>
+
+                    <h2>Discover something new today.</h2>
+
+                    <p>
+                        Explore more practical courses and keep building your skills.
+                    </p>
+                </div>
+
+                <a href="/#courses">
+                    Explore Courses
+                    <i data-lucide="arrow-right"></i>
+                </a>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+
+                <p>
+                    © 2026 Sproot. Learn practical skills. Build a better future.
+                </p>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<!-- LUCIDE ICONS -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

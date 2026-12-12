@@ -1,0 +1,327 @@
+{% extends 'management/base.html' %}
+
+{% block title %}
+  Admin Dashboard | Sproot
+{% endblock %}
+
+{% block content %}
+  <!-- DASHBOARD CONTENT -->
+  <div class="w-full min-w-0">
+    <!-- HEADER -->
+    <header class="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
+      <div>
+        <h1 class="text-2xl font-bold">Dashboard Overview</h1>
+        <p class="text-sm text-gray-400 mt-1">Welcome back! Here's what's happening on Sproot.</p>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button class="relative p-3 bg-white border border-gray-100 rounded-xl hover:bg-gray-50">
+          <i data-lucide="bell" class="w-5 h-5"></i>
+          <span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full"></span>
+        </button>
+
+        <div class="flex items-center gap-2">
+          <div class="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center font-bold text-emerald-700">L</div>
+
+          <div>
+            <p class="text-sm font-bold">LogicNode</p>
+            <p class="text-xs text-gray-400">Super Admin</p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <!-- STAT CARDS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 mb-10">
+        <div class="bg-white p-6 rounded-2xl border border-gray-100">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Total Courses</span>
+            <i data-lucide="book-open" class="text-emerald-600"></i>
+          </div>
+
+          <h2 class="text-3xl font-bold mt-4">{{ total_courses }}</h2>
+          <p class="text-xs text-emerald-600 mt-2">{{ published_courses }} published courses</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Total Lessons</span>
+            <i data-lucide="notebook-pen" class="text-blue-500"></i>
+          </div>
+
+          <h2 class="text-3xl font-bold mt-4">
+            {% with total_lessons=0 %}
+              {{ courses.0.lessons.count|default:'0' }}
+            {% endwith %}
+          </h2>
+
+          <p class="text-xs text-gray-400 mt-2">Across all courses</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Students</span>
+            <i data-lucide="users" class="text-purple-500"></i>
+          </div>
+
+          <h2 class="text-3xl font-bold mt-4">120</h2>
+          <p class="text-xs text-gray-400 mt-2">Registered learners</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100">
+          <div class="flex justify-between items-center">
+            <span class="text-sm text-gray-400">Draft Courses</span>
+            <i data-lucide="file-edit" class="text-orange-500"></i>
+          </div>
+
+          <h2 class="text-3xl font-bold mt-4">{{ draft_courses }}</h2>
+          <p class="text-xs text-orange-500 mt-2">Not published yet</p>
+        </div>
+      </div>
+
+      <!-- COURSES SECTION -->
+      <section id="courses" class="mb-12">
+        <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+          <div>
+            <h2 class="text-xl font-bold">Your Courses</h2>
+            <p class="text-sm text-gray-400 mt-1">Manage and organize your learning content.</p>
+          </div>
+
+          <a href="{% url 'management:add-course' %}" class="flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-5 py-3 rounded-xl text-sm font-semibold transition shadow-lg shadow-emerald-100">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            Add New Course
+          </a>
+        </div>
+
+        <!-- SEARCH AND FILTER -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 mb-6">
+          <div class="relative w-full flex-1">
+            <i data-lucide="search" class="absolute left-4 top-3.5 w-4 h-4 text-gray-400"></i>
+
+            <input type="text" id="courseSearch" placeholder="Search your courses..." class="w-full pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-white outline-none focus:border-emerald-500 text-sm" />
+          </div>
+
+          <select id="courseFilter" class="w-full sm:w-auto bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm outline-none focus:border-emerald-500">
+            <option value="all">All Courses</option>
+            <option value="published">Published</option>
+            <option value="draft">Draft</option>
+          </select>
+        </div>
+
+        <!-- COURSE CARDS -->
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+          {% for course in courses %}
+            <div class="course-card bg-white rounded-2xl border border-gray-100 overflow-hidden" data-name="{{ course.title|lower }}" data-status="{{ course.status }}">
+              {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}" class="w-full h-48 object-cover" />
+              {% else %}
+                <div class="h-48 bg-emerald-50 flex items-center justify-center">
+                  <i data-lucide="book-open" class="w-12 h-12 text-emerald-400"></i>
+                </div>
+              {% endif %}
+
+              <div class="p-5">
+                <div class="flex justify-between items-center mb-3">
+                  <span class="text-xs font-semibold text-emerald-600">{{ course.category }}</span>
+
+                  <span class="text-xs px-3 py-1 rounded-full
+                                    {% if course.status == 'published' %}
+                      
+                      
+                      
+                      
+                                        bg-emerald-50 text-emerald-600
+
+
+
+
+                    {% else %}
+                      
+                      
+                      
+                      
+                                        bg-orange-50 text-orange-600
+
+
+
+
+                    {% endif %}">
+                    {{ course.status|title }}
+                  </span>
+                </div>
+
+                <h3 class="text-lg font-bold">{{ course.title }}</h3>
+
+                <p class="text-sm text-gray-400 mt-2">{{ course.description|truncatewords:15 }}</p>
+
+                <div class="border-t border-gray-100 mt-5 pt-4 space-y-2 text-sm">
+                  <p>Instructor: {{ course.instructor }}</p>
+
+                  <p>Level: {{ course.level }}</p>
+
+                  <p>Duration: {{ course.duration }}
+                    {{ course.duration_unit }}</p>
+
+                  <p>
+                    {% if course.pricing_type == 'free' %}
+                      <span class="text-emerald-600 font-bold">Free</span>
+                    {% else %}
+                      <span class="font-bold">₦{{ course.price }}</span>
+                    {% endif %}
+                  </p>
+
+                  <p>Lessons: {{ course.lessons.count }}</p>
+                </div>
+
+                {% if course.outcomes %}
+                  <div class="mt-4">
+                    <h4 class="font-semibold text-sm mb-2">Learning Outcomes</h4>
+
+                    <p class="text-sm text-gray-500 whitespace-pre-line">{{ course.outcomes }}</p>
+                  </div>
+                {% endif %}
+
+                <!-- COURSE ACTIONS -->
+
+                <div class="border-t border-gray-100 mt-5 pt-4 space-y-3">
+                  <!-- Add Lesson -->
+                  <a href="{% url 'management:add_lesson' course.id %}" class="flex items-center justify-center gap-2 w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    Add Lesson
+                  </a>
+
+                  <!-- Edit Course -->
+                  <a href="{% url 'management:edit_course' course.id %}" class="flex items-center justify-center gap-2 w-full bg-white border border-gray-200 hover:border-emerald-500 hover:bg-emerald-50 text-gray-600 hover:text-emerald-700 py-3 rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                    Edit Course
+                  </a>
+                  <a href="{% url 'management:delete_course' course.id %}" class="flex items-center justify-center gap-2 w-full bg-red-50 hover:bg-red-600 text-red-600 hover:text-white py-3 rounded-xl text-sm font-semibold transition-all duration-200">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    Delete Course
+                  </a>
+                </div>
+              </div>
+            </div>
+          {% empty %}
+            <div class="col-span-full bg-white rounded-2xl border border-dashed p-10 text-center">
+              <i data-lucide="book-open" class="w-10 h-10 text-gray-300 mx-auto mb-4"></i>
+
+              <h3 class="font-bold text-gray-700">No courses yet</h3>
+
+              <p class="text-sm text-gray-400 mt-2">Create your first course to get started.</p>
+            </div>
+          {% endfor %}
+        </div>
+
+        <p id="noCourses" class="hidden text-center text-gray-400 py-12">No courses found.</p>
+      </section>
+
+      <!-- CONTENT MANAGEMENT -->
+      <section id="lessons" class="bg-white border border-gray-100 rounded-2xl p-6 mb-8">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h2 class="text-lg font-bold">Content Management</h2>
+            <p class="text-sm text-gray-400 mt-1">Quickly access your course content.</p>
+          </div>
+
+          <i data-lucide="layers" class="text-emerald-600"></i>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <a href="#courses" class="flex items-center gap-4 p-4 bg-gray-50 hover:bg-emerald-50 rounded-xl transition">
+            <div class="p-3 bg-white rounded-xl text-emerald-600">
+              <i data-lucide="book-plus"></i>
+            </div>
+
+            <div>
+              <h3 class="font-semibold text-sm">Manage Courses</h3>
+              <p class="text-xs text-gray-400 mt-1">Create and edit courses</p>
+            </div>
+          </a>
+
+          <a href="#courses" class="flex items-center gap-4 p-4 bg-gray-50 hover:bg-emerald-50 rounded-xl transition">
+            <div class="p-3 bg-white rounded-xl text-blue-600">
+              <i data-lucide="file-video"></i>
+            </div>
+
+            <div>
+              <h3 class="font-semibold text-sm">Manage Lessons</h3>
+              <p class="text-xs text-gray-400 mt-1">Add videos and explanations</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center text-xs text-gray-400 py-6">© 2026 Sproot Admin Dashboard. Built by LogicNode.</footer>
+  </div>
+{% endblock %}
+
+{% block extra_head %}
+  <style>
+    .nav-link {
+      transition: all 0.2s ease;
+    }
+    
+    .nav-link:hover,
+    .nav-link.active {
+      background: #ecfdf5;
+      color: #059669;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+{% endblock %}
+
+{% block extra_scripts %}
+  <script>
+    // SIDEBAR NAVIGATION
+    const navLinks = document.querySelectorAll('.nav-link')
+    
+    navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        navLinks.forEach((item) => item.classList.remove('active'))
+        link.classList.add('active')
+      })
+    })
+    
+    // COURSE SEARCH AND FILTER
+    const searchInput = document.getElementById('courseSearch')
+    const filterSelect = document.getElementById('courseFilter')
+    const courseCards = document.querySelectorAll('.course-card')
+    const noCourses = document.getElementById('noCourses')
+    
+    function filterCourses() {
+      const search = searchInput.value.toLowerCase()
+      const filter = filterSelect.value
+    
+      let visibleCount = 0
+    
+      courseCards.forEach((card) => {
+        const name = card.dataset.name
+        const status = card.dataset.status
+    
+        const matchesSearch = name.includes(search)
+        const matchesFilter = filter === 'all' || status === filter
+    
+        const visible = matchesSearch && matchesFilter
+    
+        card.style.display = visible ? 'block' : 'none'
+    
+        if (visible) {
+          visibleCount++
+        }
+      })
+    
+      noCourses.classList.toggle('hidden', visibleCount !== 0)
+    }
+    
+    searchInput.addEventListener('input', filterCourses)
+    filterSelect.addEventListener('change', filterCourses)
+  </script>
+{% endblock %}

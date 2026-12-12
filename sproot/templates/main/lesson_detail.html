@@ -1,0 +1,448 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ lesson.title }} | Sproot</title>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        font-family: Inter, Arial, sans-serif;
+        background: #f8fafc;
+        color: #172033;
+      }
+      
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+      
+      .layout {
+        display: flex;
+        min-height: 100vh;
+      }
+      
+      /* SIDEBAR */
+      
+      .sidebar {
+        width: 290px;
+        background: #fff;
+        border-right: 1px solid #e5e7eb;
+        padding: 25px 18px;
+        position: fixed;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      
+      .logo {
+        font-size: 25px;
+        font-weight: 800;
+        color: #059669;
+        margin-bottom: 30px;
+      }
+      
+      .back-link {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 25px;
+      }
+      
+      .course-title {
+        font-size: 14px;
+        font-weight: 750;
+        line-height: 1.5;
+        margin-bottom: 8px;
+      }
+      
+      .course-meta {
+        color: #94a3b8;
+        font-size: 12px;
+        margin-bottom: 25px;
+      }
+      
+      .sidebar-label {
+        font-size: 11px;
+        font-weight: 800;
+        color: #94a3b8;
+        letter-spacing: 1px;
+        margin-bottom: 13px;
+      }
+      
+      .lesson-link {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 11px;
+        border-radius: 10px;
+        margin-bottom: 7px;
+        font-size: 13px;
+        color: #64748b;
+        transition: 0.2s;
+      }
+      
+      .lesson-link:hover {
+        background: #f0fdf4;
+        color: #059669;
+      }
+      
+      .lesson-link.active {
+        background: #ecfdf5;
+        color: #047857;
+        font-weight: 700;
+      }
+      
+      .lesson-number {
+        min-width: 27px;
+        height: 27px;
+        border-radius: 8px;
+        display: grid;
+        place-items: center;
+        background: #f1f5f9;
+        font-size: 11px;
+      }
+      
+      .lesson-link.active .lesson-number {
+        background: #d1fae5;
+      }
+      
+      /* MAIN CONTENT */
+      
+      .main {
+        margin-left: 290px;
+        width: calc(100% - 290px);
+        padding: 35px 45px;
+      }
+      
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 35px;
+        gap: 15px;
+      }
+      
+      .breadcrumb {
+        font-size: 13px;
+        color: #94a3b8;
+      }
+      
+      .breadcrumb span {
+        color: #059669;
+        font-weight: 650;
+      }
+      
+      .lesson-tag {
+        background: #ecfdf5;
+        color: #047857;
+        font-size: 11px;
+        font-weight: 750;
+        padding: 8px 13px;
+        border-radius: 30px;
+      }
+      
+      .lesson-heading {
+        max-width: 850px;
+        margin-bottom: 27px;
+      }
+      
+      .lesson-heading h1 {
+        font-size: clamp(27px, 4vw, 37px);
+        letter-spacing: -1px;
+        margin-bottom: 13px;
+        line-height: 1.2;
+      }
+      
+      .lesson-heading p {
+        color: #64748b;
+        font-size: 15px;
+        line-height: 1.8;
+      }
+      
+      /* VIDEO */
+      
+      .video-container {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #0f172a;
+        border-radius: 17px;
+        overflow: hidden;
+        margin-bottom: 35px;
+      }
+      
+      .video-container iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+      }
+      
+      .video-placeholder {
+        height: 100%;
+        display: grid;
+        place-items: center;
+        color: #94a3b8;
+      }
+      
+      /* LESSON CONTENT */
+      
+      .content-card {
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 16px;
+        padding: 35px;
+        margin-bottom: 30px;
+      }
+      
+      .content-card h2 {
+        font-size: 21px;
+        margin-bottom: 23px;
+      }
+      
+      .lesson-content {
+        color: #475569;
+        font-size: 15px;
+        line-height: 1.9;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      
+      /* NAVIGATION */
+      
+      .lesson-navigation {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-top: 30px;
+      }
+      
+      .nav-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 13px 19px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        transition: 0.2s;
+      }
+      
+      .previous {
+        background: #fff;
+        border: 1px solid #e2e8f0;
+        color: #475569;
+      }
+      
+      .next {
+        background: #059669;
+        color: white;
+      }
+      
+      .next:hover {
+        background: #047857;
+      }
+      
+      .previous:hover {
+        background: #f1f5f9;
+      }
+      
+      .disabled {
+        opacity: 0.4;
+        pointer-events: none;
+      }
+      
+      .footer {
+        text-align: center;
+        color: #94a3b8;
+        font-size: 12px;
+        margin-top: 55px;
+      }
+      
+      @media (max-width: 850px) {
+        .sidebar {
+          width: 240px;
+        }
+      
+        .main {
+          margin-left: 240px;
+          width: calc(100% - 240px);
+          padding: 25px;
+        }
+      }
+      
+      @media (max-width: 650px) {
+        .layout {
+          display: block;
+        }
+      
+        .sidebar {
+          position: relative;
+          width: 100%;
+          height: auto;
+          max-height: 320px;
+          border-right: none;
+          border-bottom: 1px solid #e5e7eb;
+        }
+      
+        .main {
+          margin-left: 0;
+          width: 100%;
+          padding: 23px 17px;
+        }
+      
+        .content-card {
+          padding: 22px;
+        }
+      
+        .lesson-navigation {
+          align-items: stretch;
+        }
+      
+        .nav-button {
+          justify-content: center;
+          padding: 12px;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="{% static 'dist/style.css' %}">
+  </head>
+
+  <body>
+    <div class="layout">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="logo">🌱 Sproot</div>
+
+        <a href="{% url 'course_detail' course.id %}" class="back-link">
+          <i data-lucide="arrow-left" size="16"></i>
+          Back to course
+        </a>
+
+        <div class="course-title">{{ course.title }}</div>
+
+        <div class="course-meta">{{ course.lessons.count }} lessons</div>
+
+        <div class="sidebar-label">COURSE CONTENT</div>
+
+        {% for item in course.lessons.all %}
+          <a href="{% url 'lesson_detail' course.id item.id %}" class="lesson-link {% if item.id == lesson.id %}active{% endif %}">
+            <div class="lesson-number">{{ item.order }}</div>
+
+            <span>{{ item.title }}</span>
+          </a>
+        {% empty %}
+          <p>No lessons available.</p>
+        {% endfor %}
+      </aside>
+
+      <!-- MAIN CONTENT -->
+      <main class="main">
+        <div class="topbar">
+          <div class="breadcrumb">
+            Courses / {{ course.title }} / <span>Lesson {{ lesson.order }}</span>
+          </div>
+
+          <div class="lesson-tag">LESSON {{ lesson.order }}</div>
+        </div>
+
+        <!-- LESSON HEADING -->
+        <section class="lesson-heading">
+          <h1>{{ lesson.title }}</h1>
+
+          {% if lesson.description %}
+            <p>{{ lesson.description }}</p>
+          {% endif %}
+        </section>
+
+        <!-- VIDEO -->
+        {% if lesson.youtube_url %}
+          <div class="video-container">
+            <iframe src="{{ lesson.youtube_url }}" title="{{ lesson.title }}" allowfullscreen></iframe>
+          </div>
+        {% endif %}
+
+        <!-- LESSON CONTENT -->
+        <section class="content-card">
+          <h2>Lesson materials</h2>
+
+          <div class="lesson-content">{{ lesson_html|safe }}z</div>
+        </section>
+
+        <!-- LESSON COMPLETION -->
+        <section class="bg-white border border-gray-200 rounded-2xl p-6 mb-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5">
+          <div>
+            {% if is_completed %}
+              <h3 class="text-lg font-bold text-gray-900">Lesson Completed!</h3>
+
+              <p class="text-sm text-gray-500 mt-1">Great work! Your learning progress has been updated.</p>
+            {% else %}
+              <h3 class="text-lg font-bold text-gray-900">Finished this lesson?</h3>
+
+              <p class="text-sm text-gray-500 mt-1">Mark this lesson as completed to track your learning progress.</p>
+            {% endif %}
+          </div>
+
+          {% if is_completed %}
+            <button type="button" disabled class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-50 text-emerald-700 font-semibold text-sm cursor-not-allowed">
+              <i data-lucide="check-circle" class="w-4 h-4"></i>
+              Completed
+            </button>
+          {% else %}
+            <form method="POST" action="{% url 'mark_lesson_complete' course.id lesson.id %}">
+              {% csrf_token %}
+
+              <button type="submit" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm hover:shadow-md transition-all duration-200">
+                <i data-lucide="check-circle" class="w-4 h-4"></i>
+                Mark as Completed
+              </button>
+            </form>
+          {% endif %}
+        </section>
+
+        <!-- PREVIOUS / NEXT -->
+        <div class="lesson-navigation">
+          {% if previous_lesson %}
+            <a href="{% url 'lesson_detail' course.id previous_lesson.id %}" class="nav-button previous">
+              <i data-lucide="arrow-left" size="16"></i>
+              Previous lesson
+            </a>
+          {% else %}
+            <span class="nav-button previous disabled">
+              <i data-lucide="arrow-left" size="16"></i>
+              Previous lesson
+            </span>
+          {% endif %}
+
+          {% if next_lesson %}
+            <a href="{% url 'lesson_detail' course.id next_lesson.id %}" class="nav-button next">
+              Next lesson
+              <i data-lucide="arrow-right" size="16"></i>
+            </a>
+          {% else %}
+            <a href="{% url 'course_detail' course.id %}" class="nav-button next">
+              Finish course
+              <i data-lucide="check" size="16"></i>
+            </a>
+          {% endif %}
+        </div>
+
+        <div class="footer">© 2026 Sproot. Built by LogicNode.</div>
+      </main>
+    </div>
+
+    <script>
+      lucide.createIcons()
+    </script>
+  </body>
+</html>

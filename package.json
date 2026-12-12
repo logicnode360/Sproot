@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.3",
+    "lucide": "^1.72.0",
+    "tailwindcss": "^4.3.3"
+  },
+  "scripts": {
+    "watch:css": "npx @tailwindcss/cli -i ./sproot/static/css/style.css -o ./sproot/static/dist/style.css --watch"
+  }
+}

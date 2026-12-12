@@ -1,0 +1,584 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ course.title }} | Sproot</title>
+
+    <link rel="stylesheet" href="{% static 'dist/style.css' %}">
+
+    <style>
+        body {
+            background: #f8fafc;
+            color: #172033;
+        }
+
+        .course-page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 35px 24px 60px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            transition: .2s;
+        }
+
+        .back-link:hover {
+            color: #059669;
+        }
+
+        .course-hero {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 22px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            margin-bottom: 35px;
+        }
+
+        .course-hero-image {
+            min-height: 340px;
+            background: #e2e8f0;
+        }
+
+        .course-hero-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 340px;
+            object-fit: cover;
+        }
+
+        .course-hero-content {
+            padding: 38px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .course-category {
+            display: inline-flex;
+            width: fit-content;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: #ecfdf5;
+            color: #059669;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .7px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .course-hero-content h1 {
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.2;
+            font-weight: 800;
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+
+        .course-description {
+            color: #64748b;
+            font-size: 15px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .course-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            padding-top: 20px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .meta-item strong {
+            color: #334155;
+        }
+
+        .course-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 310px;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .lessons-container {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #0f172a;
+        }
+
+        .section-heading p {
+            font-size: 13px;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .lesson-count {
+            background: #ecfdf5;
+            color: #059669;
+            padding: 8px 13px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .lesson-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .lesson-card {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 17px;
+            border: 1px solid #e2e8f0;
+            border-radius: 13px;
+            transition: .2s;
+        }
+
+        .lesson-card:hover {
+            border-color: #6ee7b7;
+            background: #fafffc;
+            transform: translateY(-2px);
+        }
+
+        .lesson-number {
+            width: 43px;
+            height: 43px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecfdf5;
+            color: #059669;
+            font-weight: 800;
+            border-radius: 12px;
+        }
+
+        .lesson-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .lesson-info h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 5px;
+        }
+
+        .lesson-info p {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .lesson-arrow {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            color: #64748b;
+            flex-shrink: 0;
+        }
+
+        .lesson-card:hover .lesson-arrow {
+            background: #059669;
+            color: white;
+        }
+
+        .course-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .sidebar-card {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+        }
+
+        .sidebar-card h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 18px;
+        }
+
+        .course-detail-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+
+        .course-detail-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-detail-item span {
+            color: #94a3b8;
+        }
+
+        .course-detail-item strong {
+            color: #334155;
+            text-align: right;
+        }
+
+        .instructor-box {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .instructor-avatar {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: #ecfdf5;
+            color: #059669;
+        }
+
+        .instructor-box h4 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .instructor-box p {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .empty-lessons {
+            text-align: center;
+            padding: 55px 20px;
+        }
+
+        .empty-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ecfdf5;
+            color: #059669;
+            border-radius: 20px;
+            font-size: 25px;
+        }
+
+        .empty-lessons h3 {
+            font-size: 17px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .empty-lessons p {
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .course-footer {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 12px;
+            padding-top: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .course-hero {
+                grid-template-columns: 1fr;
+            }
+
+            .course-hero-image,
+            .course-hero-image img {
+                min-height: 250px;
+                max-height: 300px;
+            }
+
+            .course-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .course-page {
+                padding: 22px 14px 40px;
+            }
+
+            .course-hero-content {
+                padding: 25px 20px;
+            }
+
+            .lessons-container {
+                padding: 20px 15px;
+            }
+
+            .lesson-card {
+                padding: 13px;
+                gap: 11px;
+            }
+
+            .lesson-info p {
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="course-page">
+
+    <!-- BACK BUTTON -->
+    <a href="{% url 'main' %}" class="back-link">
+        <i data-lucide="arrow-left"></i>
+        Back to Dashboard
+    </a>
+
+
+    <!-- COURSE HERO -->
+    <section class="course-hero">
+
+        <div class="course-hero-image">
+
+            {% if course.thumbnail %}
+                <img src="{{ course.thumbnail.url }}" alt="{{ course.title }}">
+            {% else %}
+                <div style="height:100%; min-height:340px; display:grid; place-items:center; color:#94a3b8;">
+                    <i data-lucide="book-open" style="width:60px;height:60px;"></i>
+                </div>
+            {% endif %}
+
+        </div>
+
+        <div class="course-hero-content">
+
+            <span class="course-category">
+                {{ course.category }}
+            </span>
+
+            <h1>{{ course.title }}</h1>
+
+            <p class="course-description">
+                {{ course.description }}
+            </p>
+
+            <div class="course-meta">
+
+                <div class="meta-item">
+                    <i data-lucide="layers"></i>
+                    <strong>{{ course.level }}</strong>
+                </div>
+
+                <div class="meta-item">
+                    <i data-lucide="book-open"></i>
+                    <strong>{{ lessons|length }} Lessons</strong>
+                </div>
+
+                <div class="meta-item">
+                    <i data-lucide="clock"></i>
+                    <strong>{{ course.duration }} {{ course.duration_unit }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- COURSE CONTENT -->
+    <div class="course-layout">
+
+        <!-- LESSONS -->
+        <section class="lessons-container">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Course Curriculum</h2>
+                    <p>Everything you'll learn in this course.</p>
+                </div>
+
+                <span class="lesson-count">
+                    {{ lessons|length }} Lessons
+                </span>
+
+            </div>
+
+
+            <div class="lesson-list">
+
+                {% for lesson in lessons %}
+
+                    <a href="{% url 'lesson_detail' course.id lesson.id %}" class="lesson-card" style="text-decoration:none;">
+
+                        <div class="lesson-number">
+                            {{ lesson.order }}
+                        </div>
+
+                        <div class="lesson-info">
+                            <h3>{{ lesson.title }}</h3>
+                            <p>{{ lesson.description }}</p>
+                        </div>
+
+                        <div class="lesson-arrow">
+                            <i data-lucide="arrow-right"></i>
+                        </div>
+
+                    </a>
+
+                {% empty %}
+
+                    <div class="empty-lessons">
+
+                        <div class="empty-icon">
+                            <i data-lucide="book-open"></i>
+                        </div>
+
+                        <h3>No lessons yet</h3>
+
+                        <p>The instructor hasn't added any lessons to this course yet.</p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- SIDEBAR -->
+        <aside class="course-sidebar">
+
+            <!-- COURSE INFORMATION -->
+            <div class="sidebar-card">
+
+                <h3>Course Information</h3>
+
+                <div class="course-detail-item">
+                    <span>Category</span>
+                    <strong>{{ course.category }}</strong>
+                </div>
+
+                <div class="course-detail-item">
+                    <span>Difficulty</span>
+                    <strong>{{ course.level }}</strong>
+                </div>
+
+                <div class="course-detail-item">
+                    <span>Duration</span>
+                    <strong>{{ course.duration }} {{ course.duration_unit }}</strong>
+                </div>
+
+                <div class="course-detail-item">
+                    <span>Lessons</span>
+                    <strong>{{ lessons|length }}</strong>
+                </div>
+
+                <div class="course-detail-item">
+                    <span>Price</span>
+                    <strong>
+                        {% if course.pricing_type == 'free' %}
+                            Free
+                        {% else %}
+                            ₦{{ course.price }}
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- INSTRUCTOR -->
+            <div class="sidebar-card">
+
+                <h3>Your Instructor</h3>
+
+                <div class="instructor-box">
+
+                    <div class="instructor-avatar">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <h4>{{ course.instructor }}</h4>
+                        <p>Course Instructor</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+
+    <footer class="course-footer">
+        © 2026 Sproot. Learn practical skills. Build a better future.
+    </footer>
+
+</div>
+
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+    lucide.createIcons();
+</script>
+
+</body>
+</html>

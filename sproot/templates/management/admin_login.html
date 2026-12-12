@@ -1,0 +1,110 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | Sproot</title>
+
+    <link rel="stylesheet" href="{% static 'dist/style.css' %}" />
+  </head>
+
+  <body class="auth-body">
+    <div class="auth-container">
+      <!-- LEFT PANEL -->
+      <section class="auth-visual login-visual">
+        <a href="/" class="auth-logo">
+          <img src="{% static 'images/logo.png' %}" alt="Sproot" />
+          <span>Sproot</span>
+        </a>
+
+        <div class="auth-visual-content">
+          <h1>Welcome <span>Back!</span></h1>
+
+          <p>Continue your learning journey with Sproot.</p>
+
+          <img src="{% static 'images/login-illustration.png' %}" alt="Graduation cap and books" class="auth-illustration" />
+        </div>
+
+        <div class="visual-decoration decoration-one"></div>
+        <div class="visual-decoration decoration-two"></div>
+      </section>
+
+      <!-- RIGHT PANEL -->
+      <section class="auth-form-panel">
+        <div class="auth-form-wrapper">
+          <div class="auth-heading">
+            <h2>Login to Your SuperUser Account</h2>
+            <p>Enter your details to continue</p>
+          </div>
+
+          <form method="POST" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+              <div class="form-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="auth-field">
+              <label for="{{ form.username.id_for_label }}">Username</label>
+
+              <div class="auth-input">
+                <i data-lucide="user"></i>
+                {{ form.username }}
+              </div>
+
+              {% for error in form.username.errors %}
+                <small class="field-error">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <!-- Password -->
+            <div class="auth-field">
+              <label for="{{ form.password.id_for_label }}">Password</label>
+
+              <div class="auth-input">
+                <i data-lucide="lock"></i>
+                {{ form.password }}
+              </div>
+
+              {% for error in form.password.errors %}
+                <small class="field-error">{{ error }}</small>
+              {% endfor %}
+            </div>
+
+            <div class="auth-options">
+              <label class="remember-option">
+                <input type="checkbox" name="remember_me" />
+                <span>Remember me</span>
+              </label>
+
+              <a href="#" class="forgot-link">Forgot password?</a>
+            </div>
+
+            <button type="submit" class="auth-submit">
+              Login
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </form>
+
+          <div class="auth-divider">
+            <span></span>
+            <p>New to Sproot?</p>
+            <span></span>
+          </div>
+
+          <p class="auth-switch">
+            Don't have an account?
+            <a href="{% url 'register' %}">Register</a>
+          </p>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+      lucide.createIcons()
+    </script>
+  </body>
+</html>
