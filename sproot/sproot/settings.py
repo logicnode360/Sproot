@@ -15,7 +15,6 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # Quick-start development settings - unsuitable for production
 # See https://djangoproject.com
 
@@ -32,7 +31,9 @@ ALLOWED_HOSTS = [
     '127.0.0.1',
 ]
 
-
+CSRF_TRUSTED_ORIGINS = [
+    'https://onrender.com',
+]
 
 # Application definition
 
@@ -80,7 +81,7 @@ ROOT_URLCONF = 'sproot.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': ['templates/'],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -94,7 +95,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'sproot.wsgi.application'
 
-
 # Database
 # https://djangoproject.com
 
@@ -104,7 +104,6 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-
 
 # Password validation
 # https://djangoproject.com
@@ -124,7 +123,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
 # Internationalization
 # https://djangoproject.com
 
@@ -135,7 +133,6 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 
 USE_TZ = True
-
 
 # Static files (CSS, JavaScript, Images)
 # https://djangoproject.com
@@ -156,7 +153,6 @@ STORAGES = {
         "BACKEND": "whitenoise.storage.CompressedStaticFilesStorage",
     },
 }
-
 
 # Email
 # https://djangoproject.com
