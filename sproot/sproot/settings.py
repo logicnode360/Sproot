@@ -27,10 +27,10 @@ DEBUG = False
 
 ALLOWED_HOSTS = [
     'https://onrender.com',
+    '.onrender.com',
     'localhost',
     '127.0.0.1',
 ]
-
 
 # Application definition
 
