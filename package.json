@@ -5,7 +5,7 @@
     "tailwindcss": "^4.3.3"
   },
   "scripts": {
-    "build:css": "npx @tailwindcss/cli -i ./static/css/style.css -o ./static/dist/style.css",
-    "watch:css": "npx @tailwindcss/cli -i ./static/css/style.css -o ./static/dist/style.css --watch"
+    "build:css": "npx @tailwindcss/cli -i ./sproot/static/css/style.css -o ./sproot/static/dist/style.css",
+    "watch:css": "npx @tailwindcss/cli -i ./sproot/static/css/style.css -o ./sproot/static/dist/style.css --watch"
   }
 }
